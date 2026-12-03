@@ -12,7 +12,7 @@ export type TExperience = {
 
 export const experiences: TExperience[] = [
   {
-    title: "Frontend Developer",
+    title: "Full Stack Developer",
     company: "Pegasua Turnkey solutiom (OPC) pvt",
     companyLink: "https://www.pegasustech.net/",
     duration: "Feb 2025 - Present",
@@ -23,7 +23,10 @@ export const experiences: TExperience[] = [
       skillsMap.tanstackQueryRouter,
     ],
     location: "On-Site (Udaipur, Rajasthan)",
-    description:
-      "Modernizing and building frontend UI for selected modules of a .NET-based ERP system using React. Enhancing user experience with fast, responsive, and user-friendly interfaces while integrating with backend APIs",
+    description: `
+Developing and maintaining enterprise-level web and desktop applications using React, TypeScript, Node.js, and SQL databases. My work includes building retail middleware systems, developing responsive business applications, understanding legacy systems, and implementing modern backend solutions.
+
+Responsible for end-to-end development, including requirement analysis, system design, development, testing, deployment, and production support.      
+      `,
   },
 ];
