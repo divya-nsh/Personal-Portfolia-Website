@@ -22,10 +22,8 @@ export const MultiWriteTextEffect = ({
     const handleTyping = () => {
       const fullText = texts[index];
       if (!isDeleting && currentText.length < fullText.length) {
-        //Increase text size
         setCurrText(fullText.slice(0, currentText.length + 1));
       } else if (isDeleting && currentText.length > 0) {
-        //Decrease text size
         setCurrText(fullText.slice(0, currentText.length - 1));
       } else if (!isDeleting && currentText.length === fullText.length) {
         setTimeout(() => setIsDeleting(true), delay);
@@ -53,8 +51,8 @@ export const MultiWriteTextEffect = ({
 
   return (
     <>
-      <span>{currentText}</span>
-      <span className="blinking-cursor text-neutral-300">|</span>
+      <span className="text-[var(--text-primary)]">{currentText}</span>
+      <span className="blinking-cursor" aria-hidden="true" />
     </>
   );
 };

@@ -1,77 +1,82 @@
 "use client";
 import { skills } from "@/data/data";
-import { motion, stagger, Variants } from "motion/react";
+import { motion } from "motion/react";
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      delayChildren: stagger(0.15), // slightly faster feel
-    },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 25 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.4, ease: "easeOut" },
-  },
-};
+const categoryAccents = [
+  "var(--accent-primary)",
+  "var(--accent-secondary)",
+  "var(--accent-tertiary)",
+  "var(--status-available)",
+];
 
 export default function SkillsSec() {
   return (
-    <section
-      // viewport={{ once: true }}
-      id="skills"
-      className="mt-[50px] w-full px-6 py-[50px]"
-    >
+    <section id="skills" className="w-full scroll-mt-20 px-6 py-14">
       <div className="mx-auto max-w-6xl">
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          transition={{ duration: 0.45, delay: 0.05 }}
           viewport={{ once: true }}
-          className="mb-8 grid gap-2 text-center"
+          className="mb-10 flex flex-col items-center gap-3 text-center"
         >
-          <h2 className="text-4xl font-bold text-neutral-200">
-            Skills & Expertise
+          <span className="section-kicker">{"// Tech Stack"}</span>
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            Skills &amp; <span className="gradient-text">Expertise</span>
           </h2>
-          <p className="text-lg">
-            A comprehensive overview of my technical skills and tools I work
-            with daily
+          <p className="max-w-xl text-base text-[var(--text-secondary)]">
+            A comprehensive overview of the languages, frameworks, and tools I
+            use to ship full-stack software.
           </p>
         </motion.div>
 
-        <div className="grid gap-6">
-          {skills.map((e, idx) => (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 + 0.2 }}
-              key={idx}
-              className="relative items-center gap-2 rounded-lg border border-neutral-900 px-4 py-4"
-            >
-              <h3 className="bg-background absolute left-0 top-0 mx-4 translate-y-[-50%] font-medium text-neutral-200">
-                {e.category}
-              </h3>
-              <div className="mt-2 flex flex-wrap gap-3">
-                {e.skills.map((v, i) => (
-                  <div
-                    key={i}
-                    className="flex items-center gap-1 rounded-lg border border-neutral-800/90 bg-neutral-800 px-4 py-1"
-                  >
-                    {v.Icon && <span>{<v.Icon size={18} />}</span>}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {skills.map((categoryGroup, idx) => {
+            const accent = categoryAccents[idx % categoryAccents.length];
 
-                    {v.label}
+            return (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: idx * 0.1 + 0.1 }}
+                key={categoryGroup.category}
+                className="surface-card surface-card-interactive flex flex-col p-6"
+              >
+                <div className="mb-5 flex items-center justify-between border-b border-[var(--border-subtle)] pb-3.5">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className="size-2.5 rounded-full"
+                      style={{
+                        backgroundColor: accent,
+                        boxShadow: `0 0 12px ${accent}`,
+                      }}
+                      aria-hidden="true"
+                    />
+                    <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                      {categoryGroup.category}
+                    </h3>
                   </div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+                  <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-xs text-[var(--text-muted)]">
+                    {categoryGroup.skills.length}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-2.5">
+                  {categoryGroup.skills.map((skill) => (
+                    <div key={skill.label} className="tech-pill">
+                      {skill.Icon && (
+                        <span className="flex shrink-0 items-center">
+                          <skill.Icon size={18} />
+                        </span>
+                      )}
+                      <span>{skill.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

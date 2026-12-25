@@ -4,7 +4,6 @@ import {
   LinkedinLogo,
   XLogo,
 } from "@phosphor-icons/react/dist/ssr";
-import React from "react";
 import Link from "next/link";
 import { icons } from "@/Components/icons";
 
@@ -12,13 +11,13 @@ const links = [
   { label: "Github", Icon: GithubLogo, href: "https://github.com/divya-nsh" },
   { label: "Twitter", Icon: XLogo, href: "https://x.com/divyansh_soni_0" },
   {
-    label: "Linkdin",
+    label: "LinkedIn",
     Icon: LinkedinLogo,
     href: "https://www.linkedin.com/in/divyansh-soni-4a5810257/",
   },
   { label: "Email", Icon: Envelope, href: "mailto:divyanshsoni279@gmail.com" },
   {
-    label: "Leetcode",
+    label: "LeetCode",
     Icon: icons.Leetcode,
     href: "https://leetcode.com/u/divyanshsoni279/",
   },
@@ -26,31 +25,60 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="from-purple-800/12 relative border-t border-neutral-900 bg-gradient-to-t to-purple-800/5 pb-6">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-10">
-        <div className="mb-2 flex gap-1 pt-5">
+    <footer className="relative border-t border-[var(--border-subtle)] bg-transparent pb-8 pt-10 backdrop-blur-md">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--border-accent),transparent)]"
+      />
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-6">
+        <div className="flex flex-wrap items-center justify-center gap-3">
           {links.map((v, i) => (
             <a
               key={i}
+              target={v.href.startsWith("http") ? "_blank" : undefined}
+              rel={
+                v.href.startsWith("http") ? "noopener noreferrer" : undefined
+              }
               aria-label={"My " + v.label + " link"}
               href={v.href}
-              className="mr-3 rounded-full border border-neutral-700 p-2 transition-all duration-200 hover:border-blue-600 hover:bg-neutral-900 active:scale-95"
+              className="social-icon-btn"
               title={v.label}
             >
-              {<v.Icon size={22} />}
+              <v.Icon size={20} />
             </a>
           ))}
         </div>
 
-        <Link
-          href="/projects"
-          className="text-sm text-neutral-400 hover:text-neutral-200 hover:underline"
-        >
-          Projects
-        </Link>
+        <nav aria-label="Footer" className="flex items-center gap-5 text-sm">
+          <Link
+            href="/"
+            className="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
+          >
+            Home
+          </Link>
+          <span className="text-[var(--border-default)]" aria-hidden="true">
+            •
+          </span>
+          <Link
+            href="/about"
+            className="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
+          >
+            About
+          </Link>
+          <span className="text-[var(--border-default)]" aria-hidden="true">
+            •
+          </span>
+          <Link
+            href="/projects"
+            className="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
+          >
+            Projects
+          </Link>
+        </nav>
 
-        <p className="mt-2 text-center italic text-neutral-400">
-          © {new Date().getFullYear()} Divyansh Soni. All rights reserved.
+        <p className="text-center text-xs tracking-wide text-[var(--text-muted)]">
+          © {`${new Date().getFullYear()} `} Divyansh Soni. Built with Next.js
+          &amp; TypeScript.
         </p>
       </div>
     </footer>

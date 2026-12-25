@@ -8,7 +8,7 @@ function Heading(props: ComponentProps<"h2">) {
       className={
         props.children === "Screenshots"
           ? "sr-only"
-          : "mb-2 mt-4 text-xl font-medium"
+          : "font-display mb-2 mt-8 text-2xl font-semibold text-[var(--text-primary)] first:mt-0"
       }
       {...props}
     />
@@ -24,7 +24,7 @@ function Screenshot({ src, alt }: ComponentProps<"img">) {
       width={900}
       height={500}
       sizes="(max-width: 900px) 100vw, 900px"
-      className="mx-auto mt-6 max-h-[500px] rounded-lg border-neutral-800 object-contain"
+      className="mx-auto mt-6 max-h-[520px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] object-contain shadow-[var(--shadow-card)]"
     />
   ) : null;
 }
@@ -39,37 +39,78 @@ function Paragraph({ children, ...props }: ComponentProps<"p">) {
     return <>{children}</>;
   }
   return (
-    <p className="mt-2 tracking-wide text-neutral-200" {...props}>
+    <p
+      className="mt-3 leading-relaxed tracking-wide text-[var(--text-secondary)] first:mt-0"
+      {...props}
+    >
       {children}
     </p>
   );
 }
 
 const components: MDXComponents = {
-  h1: (props) => <h1 className="text-4xl font-bold" {...props} />,
-  h4: (props) => <h4 className="text-xl font-bold" {...props} />,
-  h5: (props) => <h5 className="text-lg font-bold" {...props} />,
-  h6: (props) => <h6 className="text-base font-bold" {...props} />,
-  h2: Heading,
-  h3: (props) => <h3 className="mt-4 text-lg font-medium" {...props} />,
-  p: Paragraph,
-  ul: (props) => <ul className="mt-2 grid list-disc gap-3 pl-6" {...props} />,
-  ol: (props) => (
-    <ol className="mt-1 grid list-decimal gap-4 pl-6" {...props} />
+  h1: (props) => (
+    <h1
+      className="font-display text-4xl font-bold text-[var(--text-primary)]"
+      {...props}
+    />
   ),
-  li: (props) => <li className="text-neutral-300" {...props} />,
+  h4: (props) => (
+    <h4
+      className="font-display mt-5 text-xl font-semibold text-[var(--text-primary)]"
+      {...props}
+    />
+  ),
+  h5: (props) => (
+    <h5
+      className="font-display mt-4 text-lg font-semibold text-[var(--text-primary)]"
+      {...props}
+    />
+  ),
+  h6: (props) => (
+    <h6
+      className="font-display mt-4 text-base font-semibold text-[var(--text-primary)]"
+      {...props}
+    />
+  ),
+  h2: Heading,
+  h3: (props) => (
+    <h3
+      className="font-display mt-6 text-lg font-semibold text-[var(--text-primary)]"
+      {...props}
+    />
+  ),
+  p: Paragraph,
+  ul: (props) => (
+    <ul
+      className="mt-3 grid list-disc gap-2.5 pl-6 marker:text-[var(--accent-primary)]"
+      {...props}
+    />
+  ),
+  ol: (props) => (
+    <ol
+      className="mt-3 grid list-decimal gap-2.5 pl-6 marker:text-[var(--accent-primary)]"
+      {...props}
+    />
+  ),
+  li: (props) => (
+    <li className="leading-relaxed text-[var(--text-secondary)]" {...props} />
+  ),
   a: (props) => (
     <a
-      className="text-blue-400 underline underline-offset-4 hover:text-blue-300"
+      className="text-[var(--accent-primary)] underline decoration-[var(--border-accent)] underline-offset-4 transition-colors hover:text-[var(--accent-secondary)]"
       {...props}
     />
   ),
   code: (props) => (
-    <code className="rounded bg-neutral-800 px-1.5 py-0.5 text-sm" {...props} />
+    <code
+      className="rounded border border-[var(--border-subtle)] bg-[var(--bg-code)] px-1.5 py-0.5 font-mono text-sm text-[var(--accent-primary)]"
+      {...props}
+    />
   ),
   pre: (props) => (
     <pre
-      className="my-4 overflow-x-auto rounded-lg bg-neutral-800 p-4"
+      className="my-5 overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)] p-4 font-mono text-sm text-[var(--text-primary)]"
       {...props}
     />
   ),

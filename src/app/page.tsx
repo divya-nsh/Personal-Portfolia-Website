@@ -3,9 +3,9 @@ import ProjectsSec from "@/Components/ProjectsSec";
 import SkillsSec from "@/Components/SkillsSec";
 import ExperienceSection from "@/Components/ExperienceSection";
 import HeroSec from "@/Components/HeroSection";
+import LifecycleMarquee from "@/Components/LifecycleMarquee";
+import LetsConnect from "@/Components/LetsConnect";
 import JsonLd from "@/Components/JsonLd";
-import Image from "next/image";
-import gif from "@/assets/Cat-Typing.gif";
 import { SITE_LIVE_URL } from "@/constants";
 import { personNode, schemaGraph, websiteNode } from "@/seo";
 import { getMdxProjects } from "@/lib/projects";
@@ -21,9 +21,11 @@ export default async function IndexPage() {
     <>
       <JsonLd data={schemaGraph(websiteNode(), personNode())} />
       <HeroSec />
-      <div className="mb-[50px]" />
+      <div className="mb-14 lg:mb-20" />
       <SkillsSec />
-      <div className="mb-[80px]" />
+      <div className="my-8 lg:my-10" />
+      <LifecycleMarquee />
+      <div className="mb-12 lg:mb-16" />
       <ProjectsSec
         projects={projects.map((project) => ({
           title: project.meta.title,
@@ -35,24 +37,10 @@ export default async function IndexPage() {
           images: project.meta.coverImage ? [project.meta.coverImage] : [],
         }))}
       />
-      <div className="mb-[100px]" />
+      <div className="mb-14 lg:mb-20" />
       <ExperienceSection />
-
-      <div className="mb-[100px]" />
-      <section className="mb-12">
-        <div className="flex flex-col items-center justify-center px-4 text-center">
-          <p className="gradient-text max-w-md text-lg font-medium">
-            Stay tuned! I&apos;m still coding to bring more ideas to life.
-          </p>
-          <Image
-            src={gif}
-            alt="Coding in progress"
-            width={100}
-            height={100}
-            className="mt-4 rounded-lg duration-500"
-          />
-        </div>
-      </section>
+      <div className="mb-10 lg:mb-14" />
+      <LetsConnect />
     </>
   );
 }

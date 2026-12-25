@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Roboto } from "next/font/google";
+import {
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+  Space_Grotesk,
+} from "next/font/google";
 import "./globals.css";
 import Footer from "@/Components/Footer";
 import NavBar from "@/Components/NavBar";
@@ -12,15 +16,29 @@ import {
   SITE_TITLE,
 } from "@/constants";
 
-const roboto = Roboto({
-  variable: "--font-robot",
-  // Only the weights the site actually uses — fewer font files to download.
-  weight: ["300", "400", "500", "700", "800", "900"],
+// Body text, descriptions, buttons, and navigation (--font-sans)
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700", "800"],
+  subsets: ["latin"],
+});
+
+// Geometric headings and section/card titles (--font-display)
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space",
+  weight: ["500", "600", "700"],
+  subsets: ["latin"],
+});
+
+// Monospace kickers, tech tags, role prompt, and MDX code blocks (--font-mono)
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
 });
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#030305",
   colorScheme: "dark",
 };
 
@@ -101,14 +119,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${roboto.className} scroll bg-background relative text-neutral-100 antialiased`}
-      >
+    <html
+      lang="en"
+      // Prevents hydration mismatch warnings on <html> if browser extensions inject attributes before React hydrates (only applies 1 level deep so its safe to do).
+      suppressHydrationWarning
+      className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="bg-background text-foreground relative antialiased">
         <NavBar />
         <main className="relative z-10">{children}</main>
         <Footer />
+        {/* Utility Floating Botttom Right Button */}
         <ScrollToTop />
+        {/* Vercel Web Analytics: tracks privacy-friendly page views and visitor metrics */}
         <Analytics />
       </body>
     </html>

@@ -1,20 +1,16 @@
 "use client";
 import { ArrowUp } from "@phosphor-icons/react";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function ScrollToTop() {
   const [showButton, setShowButton] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 800) {
-        setShowButton(true);
-      } else {
-        setShowButton(false);
-      }
+      setShowButton(window.scrollY > 600);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
@@ -26,16 +22,16 @@ export default function ScrollToTop() {
       style={{
         opacity: showButton ? 1 : 0,
         visibility: showButton ? "visible" : "hidden",
-        transform: `scale(${showButton ? 1 : 0.5})`,
+        transform: `scale(${showButton ? 1 : 0.75})`,
       }}
       title="Scroll To Top"
       aria-label="Scroll To Top"
-      className="fixed right-6 bottom-6 z-30 cursor-pointer rounded-full bg-neutral-900 p-4 opacity-80 transition-all duration-300 hover:opacity-70 active:scale-95"
+      className="fixed bottom-6 right-6 z-30 flex size-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border-default)] bg-[var(--bg-glass)] text-[var(--text-primary)] shadow-[var(--shadow-card)] backdrop-blur-md transition-all duration-300 hover:border-[var(--border-accent)] hover:text-[var(--accent-primary)] hover:shadow-[var(--shadow-card-hover)] active:scale-95"
       onClick={() => {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }}
     >
-      <ArrowUp size={15} />
+      <ArrowUp size={18} weight="bold" />
     </button>
   );
 }

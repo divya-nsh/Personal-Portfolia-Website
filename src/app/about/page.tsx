@@ -1,4 +1,3 @@
-import React from "react";
 import AboutMeSection from "@/Components/AboutMeSection";
 import JsonLd from "@/Components/JsonLd";
 import { Metadata } from "next";

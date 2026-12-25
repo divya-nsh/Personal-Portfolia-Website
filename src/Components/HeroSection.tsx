@@ -1,9 +1,10 @@
 "use client";
 import { MultiWriteTextEffect } from "./MutiWriteTxtEffect";
-import { DownloadSimple } from "@phosphor-icons/react/dist/ssr";
+import { ArrowDownRight, DownloadSimple } from "@phosphor-icons/react/dist/ssr";
 import { links } from "@/data/data";
 import { RESUME_URL } from "@/constants";
 import Image, { getImageProps } from "next/image";
+import Link from "next/link";
 import cartoonAvatar from "@/assets/cartoon-avatar.jpg";
 import { motion, stagger, Variants } from "motion/react";
 
@@ -12,20 +13,22 @@ const containerVariants: Variants = {
   show: {
     opacity: 1,
     transition: {
-      delayChildren: stagger(0.15), // slightly faster feel
+      delayChildren: stagger(0.12),
     },
   },
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 25 },
+  hidden: { opacity: 0, y: 22 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: "easeOut" },
+    transition: { duration: 0.45, ease: "easeOut" },
   },
 };
 
+// Converts Next.js `getImageProps` srcSet ("url 1x, url 2x") into a CSS `image-set(...)`
+// so the morphing avatar `<div>` uses Next-optimized responsive background images.
 function getBackgroundImage(srcSet = "") {
   const imageSet = srcSet
     .split(", ")
@@ -44,33 +47,43 @@ export default function HeroSec() {
       initial="hidden"
       whileInView="show"
       viewport={{ once: true }}
-      className="mx-auto mt-10 flex max-w-6xl flex-col-reverse items-center justify-between gap-4 px-6 lg:mt-16 lg:flex-row"
+      className="mx-auto mt-6 flex max-w-6xl flex-col-reverse items-center justify-between gap-10 px-6 lg:mt-10 lg:flex-row lg:gap-12"
     >
-      <div className="grid flex-1 gap-4">
+      <div className="grid flex-1 gap-5">
         <motion.div variants={itemVariants} className="flex">
-          <div className="flex items-center gap-2 rounded-lg border border-neutral-800 px-3 py-1">
-            <span className="size-2 animate-pulse rounded-full bg-green-600" />
-            <span className="text-sm text-neutral-300">Available for work</span>
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--status-live-border)] bg-[var(--status-live-bg)] px-3.5 py-1.5 backdrop-blur-sm">
+            <span className="size-2 animate-pulse rounded-full bg-[var(--status-available)] shadow-[0_0_10px_var(--status-available-glow)]" />
+            <span className="font-mono text-xs font-medium tracking-wide text-[var(--status-live-text)]">
+              Available for work
+            </span>
           </div>
         </motion.div>
 
         <motion.h1
           variants={itemVariants}
-          className="duration-600 -mt-2 text-5xl font-bold text-neutral-300"
+          className="font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.12]"
         >
-          Hi, I&apos;m <span className="gradient-text"> Divyansh Soni</span>
-          <span className="sr-only"> — Full-Stack Web Developer</span>
+          Engineering production-grade{" "}
+          <span className="gradient-text">web apps &amp; systems.</span>
+          <span className="sr-only"> — Divyansh Soni</span>
         </motion.h1>
+
         <motion.p
           variants={itemVariants}
-          className="text-2xl font-bold text-neutral-300"
+          className="flex items-center font-mono text-lg font-medium text-[var(--text-secondary)] sm:text-xl"
         >
-          <span className="mr-2">----</span>
+          <span
+            className="mr-2.5 select-none text-[var(--accent-primary)]"
+            aria-hidden="true"
+          >
+            ~/role &gt;
+          </span>
           <MultiWriteTextEffect
             texts={[
-              "Web Developer",
-              "Frontend Developer",
-              "Backend Developer",
+              "Full-Stack Engineer",
+              "Typescript Devloper",
+              "React & Node.js Devloper",
+              "API & Backend Builder",
               "Tech Enthusiast",
             ]}
           />
@@ -78,39 +91,54 @@ export default function HeroSec() {
 
         <motion.p
           variants={itemVariants}
-          className="max-w-[600px] text-[1.1rem] text-neutral-300"
+          className="max-w-[600px] text-[1.05rem] leading-relaxed text-[var(--text-secondary)]"
         >
-          I&apos;m a full-stack developer building reliable, user-friendly
-          applications with React, Next.js, TypeScript, and Node.js. I combine
-          hands-on development with AI-assisted coding workflows and enjoy solving
-          problems, learning, and contributing to a team.
+          I&apos;m{" "}
+          <strong className="font-semibold text-[var(--text-primary)]">
+            Divyansh Soni
+          </strong>
+          , a full-stack engineer building end-to-end web applications—from
+          responsive React interfaces and admin dashboards with authentication
+          and data workflows to real-time backends—combining TypeScript,
+          Node.js, and SQL with modern AI-assisted coding workflows to ship
+          faster and cleaner.
         </motion.p>
 
         <motion.div
           variants={itemVariants}
-          className="mt-2 flex w-full flex-wrap items-center gap-4"
+          className="mt-2 flex w-full flex-wrap items-center gap-3.5"
         >
           <a
             href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Download Resume"
-            className="flex cursor-pointer items-center gap-2 rounded-lg bg-neutral-800 px-2 py-2 transition-all duration-300 hover:opacity-80"
+            className="btn-primary"
           >
-            <DownloadSimple size={22} />
+            <DownloadSimple size={20} weight="bold" />
             Resume
           </a>
-          <div className="flex gap-3">
+
+          <Link
+            href={{ pathname: "/", hash: "portfolia" }}
+            className="btn-secondary"
+          >
+            View Projects
+            <ArrowDownRight size={18} />
+          </Link>
+
+          <div className="flex items-center gap-2.5 sm:ml-2">
             {links.map((v, i) => (
               <a
                 key={i}
                 target="_blank"
+                rel="noopener noreferrer"
                 aria-label={"My " + v.label + " link"}
                 href={v.href}
-                className="rounded-full border border-neutral-700 p-2 transition-all duration-200 hover:scale-105 hover:border-blue-600 hover:bg-neutral-900 active:scale-90"
+                className="social-icon-btn"
                 title={v.label}
               >
-                {<v.Icon size={24} />}
+                <v.Icon size={20} />
               </a>
             ))}
           </div>
@@ -124,7 +152,6 @@ export default function HeroSec() {
 }
 
 function AnimtedHeroImage() {
-  //To optmise background image copy code pasted from next docs
   const {
     props: { srcSet },
   } = getImageProps({
@@ -138,11 +165,11 @@ function AnimtedHeroImage() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.8, rotate: -5, y: 10 }}
+      initial={{ opacity: 0, scale: 0.85, rotate: -4, y: 12 }}
       whileInView={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
       viewport={{ once: true }}
-      className="grid size-[280px] place-items-center lg:size-[330px]"
+      className="relative grid size-[270px] shrink-0 place-items-center md:size-[310px] lg:size-[330px]"
     >
       {/* For SEO PURPOSE */}
       <Image
@@ -152,9 +179,10 @@ function AnimtedHeroImage() {
         height={300}
         className="sr-only"
       />
-      <div className="box size-[280px] shrink-0 md:size-[300px]">
-        <div className="spin-container size-[250px] md:size-[280px]">
-          <div className="shape size-[250px] md:size-[280px]">
+      <div className="hero-avatar-glow" aria-hidden="true" />
+      <div className="box grid size-[260px] place-items-center md:size-[300px]">
+        <div className="spin-container size-[240px] md:size-[280px]">
+          <div className="shape size-[240px] md:size-[280px]">
             <div
               className="bd"
               style={{

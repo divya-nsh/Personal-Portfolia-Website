@@ -7,7 +7,7 @@ import JsonLd from "@/Components/JsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getMdxProject, getProjectSlugs, getMdxProjects } from "@/lib/projects";
+import { getMdxProject, getProjectSlugs } from "@/lib/projects";
 import {
   projectNode,
   breadcrumbNode,
@@ -70,14 +70,8 @@ export default async function Page({ params }: Props) {
     liveURL: meta.liveURL,
   };
 
-  const relatedProjects = (await getMdxProjects())
-    .filter(
-      (related) => related.slug !== slug && related.meta.isActive !== false,
-    )
-    .slice(0, 3);
-
   return (
-    <article className="mx-auto mb-[100px] mt-4 grid max-w-4xl rounded-xl px-4">
+    <article className="mx-auto mb-24 mt-8 grid max-w-4xl px-6">
       <JsonLd
         data={schemaGraph(
           projectNode(schemaProject),
@@ -86,28 +80,28 @@ export default async function Page({ params }: Props) {
       />
       <nav aria-label="Back navigation">
         <Link
-          href="/"
-          className="mt-1 flex w-max items-center gap-2 rounded-md px-2 py-1 text-neutral-300 hover:opacity-80"
+          href="/projects"
+          className="inline-flex w-max items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-accent)] hover:text-[var(--accent-primary)]"
         >
-          <ArrowLeft aria-hidden="true" color="white" /> Back
+          <ArrowLeft aria-hidden="true" size={16} /> Back to projects
         </Link>
       </nav>
 
-      <header>
-        <h1 className="mt-2 text-4xl font-medium text-neutral-300 md:text-5xl">
+      <header className="mt-6">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
           {meta.title}
         </h1>
 
-        <div className="mt-4 flex items-center gap-4">
+        <div className="mt-5 flex flex-wrap items-center gap-3">
           {meta.liveURL && (
             <a
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 rounded-md bg-green-700 px-2 py-0.5 text-sm font-bold hover:opacity-80"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--status-live-border)] bg-[var(--status-live-bg)] px-3.5 py-1.5 text-sm font-semibold text-[var(--status-live-text)] transition-all hover:brightness-110"
               href={meta.liveURL.trim()}
               aria-label={`Open live demo for ${meta.title} in a new tab`}
             >
-              Live <ArrowSquareOut aria-hidden="true" size={18} />
+              Live Demo <ArrowSquareOut aria-hidden="true" size={16} />
             </a>
           )}
           {meta.githubURL && (
@@ -115,10 +109,10 @@ export default async function Page({ params }: Props) {
               target="_blank"
               rel="noopener noreferrer"
               href={meta.githubURL.trim()}
-              className="flex items-center gap-1 rounded-md bg-blue-700 px-2 py-0.5 text-sm font-bold hover:opacity-80"
+              className="btn-secondary !py-1.5 !text-sm"
               aria-label={`Open source code for ${meta.title} in a new tab`}
             >
-              Code <GithubLogo aria-hidden="true" size={19} />
+              Source Code <GithubLogo aria-hidden="true" size={17} />
             </a>
           )}
         </div>
@@ -131,17 +125,16 @@ export default async function Page({ params }: Props) {
             <h2 id="project-tech-stack-heading" className="sr-only">
               Tech stack
             </h2>
-            <div className="flex items-start gap-2 text-lg">
-              <p className="whitespace-nowrap">Tech Stack:</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                Tech Stack:
+              </span>
               <ul
                 className="m-0 flex list-none flex-wrap gap-2 p-0"
                 aria-label={`${meta.title} tech stack`}
               >
                 {meta.tags.map((v) => (
-                  <li
-                    key={v}
-                    className="rounded-full bg-neutral-800 px-2 py-0.5 text-sm text-neutral-300"
-                  >
+                  <li key={v} className="tech-tag">
                     {v}
                   </li>
                 ))}
@@ -151,40 +144,9 @@ export default async function Page({ params }: Props) {
         )}
       </header>
 
-      <hr className="my-3 border-neutral-800" />
-
-      <Content />
-
-      {/* {!!relatedProjects.length && (
-        <section
-          aria-labelledby="more-projects-heading"
-          className="mt-14 border-t border-neutral-800 pt-8"
-        >
-          <h2
-            id="more-projects-heading"
-            className="text-xl font-medium text-neutral-200"
-          >
-            More projects
-          </h2>
-          <ul className="m-0 mt-4 grid list-none gap-3 p-0 sm:grid-cols-3">
-            {relatedProjects.map((related) => (
-              <li key={related.slug}>
-                <Link
-                  href={`/projects/${related.slug}`}
-                  className="block h-full rounded-lg border border-neutral-800 bg-neutral-900/60 p-4 transition-colors hover:border-neutral-600"
-                >
-                  <span className="font-medium text-neutral-100">
-                    {related.meta.title}
-                  </span>
-                  <span className="mt-1 block text-sm text-neutral-400">
-                    {related.meta.tags.slice(0, 2).join(" · ")}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )} */}
+      <div className="mt-5 space-y-1 border-t border-[var(--border-default)] pt-5">
+        <Content />
+      </div>
     </article>
   );
 }

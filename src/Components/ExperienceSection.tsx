@@ -1,86 +1,102 @@
 "use client";
 import { experiences } from "@/data/expirences";
-import { MapPin, CalendarBlank } from "@phosphor-icons/react/dist/ssr";
+import {
+  ArrowUpRight,
+  CalendarBlank,
+  MapPin,
+} from "@phosphor-icons/react/dist/ssr";
 import { motion } from "motion/react";
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="w-full px-6 py-[50px]">
+    <section id="experience" className="w-full scroll-mt-20 px-6 py-14">
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="mb-12 grid gap-2">
-          <h2 className="text-center text-3xl font-bold text-neutral-200">
-            💼 Experience
+        <div className="mb-12 flex flex-col items-center gap-3 text-center">
+          <span className="section-kicker">{"// Career"}</span>
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            Work <span className="gradient-text">Experience</span>
           </h2>
-          <p className="text-center text-lg text-neutral-400">
-            My professional journey and work experience
+          <p className="max-w-xl text-base text-[var(--text-secondary)]">
+            My professional journey building enterprise and full-stack software.
           </p>
         </div>
 
         {/* Experience Timeline */}
-        <div className="grid gap-6">
+        <div className="relative grid gap-6 md:pl-10">
+          {/* Vertical glowing timeline rail */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-2 left-3.5 top-2 hidden w-0.5 rounded-full bg-[linear-gradient(180deg,var(--accent-primary),var(--accent-secondary),transparent)] md:block"
+          />
+
           {experiences.map((experience, idx) => (
             <motion.div
-              whileHover={{ y: -3, scale: 1.02 }}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              transition={{ duration: 0.45, delay: idx * 0.1 }}
               key={idx}
-              className="group relative rounded-lg border-neutral-700 bg-neutral-900/50 px-6 py-6 backdrop-blur-sm transition-all duration-300"
+              className="surface-card surface-card-interactive group relative p-6 sm:p-7"
             >
               {/* Timeline dot */}
-              <div className="bg-background absolute -left-[17px] top-8 hidden h-8 w-8 rounded-full border-4 border-neutral-800 transition-colors group-hover:border-blue-500 md:block" />
+              <div
+                aria-hidden="true"
+                className="absolute -left-[34px] top-8 hidden size-4 rounded-full border-2 border-[var(--accent-primary)] bg-[var(--bg-canvas)] shadow-[0_0_14px_var(--accent-primary)] transition-transform duration-300 group-hover:scale-125 md:block"
+              />
 
               {/* Content */}
               <div className="space-y-4">
                 {/* Header */}
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <h3 className="text-lg font-bold text-neutral-100">
+                    <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">
                       {experience.title}
                     </h3>
-                    <p className="font-light text-neutral-200">
-                      {experience.company && (
+                    {experience.company && (
+                      <p className="mt-1 text-base font-medium">
                         <a
                           href={experience.companyLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="transition-colors hover:text-blue-400"
+                          className="inline-flex items-center gap-1 text-[var(--accent-primary)] transition-colors hover:text-[var(--accent-secondary)] hover:underline"
                         >
                           {experience.company}
+                          <ArrowUpRight size={16} aria-hidden="true" />
                         </a>
-                      )}
-                    </p>
+                      </p>
+                    )}
                   </div>
-                  <span className="flex items-center gap-2 rounded-full border border-blue-800/50 bg-blue-900/30 px-3 py-1 text-sm font-medium text-blue-300">
-                    <CalendarBlank /> {experience.duration}
+
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-[var(--bg-pill)] px-3.5 py-1 font-mono text-xs font-medium text-[var(--accent-primary)]">
+                    <CalendarBlank size={14} aria-hidden="true" />
+                    {experience.duration}
                   </span>
                 </div>
 
-                {/* Location and Employment Type */}
-                <div className="flex flex-wrap items-center gap-4 text-neutral-400">
-                  {experience.location && (
-                    <div className="flex items-center gap-2">
-                      <MapPin size={16} className="text-neutral-500" />
-                      <span className="text-sm">{experience.location}</span>
-                    </div>
-                  )}
-                </div>
+                {/* Location */}
+                {experience.location && (
+                  <div className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+                    <MapPin
+                      size={16}
+                      className="text-[var(--accent-secondary)]"
+                      aria-hidden="true"
+                    />
+                    <span>{experience.location}</span>
+                  </div>
+                )}
 
                 {/* Description */}
                 {experience.description && (
-                  <p className="leading-relaxed text-neutral-300">
-                    {experience.description}
+                  <p className="whitespace-pre-line text-[0.96rem] leading-relaxed text-[var(--text-secondary)]">
+                    {experience.description.trim()}
                   </p>
                 )}
 
                 {/* Skills */}
                 {experience.skills && experience.skills.length > 0 && (
-                  <div className="space-y-2">
-                    <p className="sr-only text-sm font-semibold text-neutral-400">
-                      Skills used:
-                    </p>
+                  <div className="pt-1">
+                    <p className="sr-only">Skills used:</p>
                     <div className="flex flex-wrap gap-2">
                       {experience.skills.map((skill, skillIndex) => (
                         <a
@@ -88,13 +104,10 @@ export default function ExperienceSection() {
                           key={skillIndex}
                           target="_blank"
                           rel="noopener noreferrer"
+                          title={skill.hint}
+                          className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 font-mono text-xs font-medium text-[var(--text-secondary)] transition-all duration-200 hover:border-[var(--border-accent)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--accent-primary)]"
                         >
-                          <span
-                            title={skill.hint}
-                            className="inline-block rounded-full border border-neutral-700 bg-neutral-800/70 px-2 py-0.5 text-xs font-medium text-neutral-300 transition-colors hover:text-sky-600"
-                          >
-                            {skill.title}
-                          </span>
+                          {skill.title}
                         </a>
                       ))}
                     </div>

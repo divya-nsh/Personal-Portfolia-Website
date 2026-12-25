@@ -2,7 +2,12 @@ import Image from "next/image";
 
 export type TLogoProp = { size?: number };
 
-function urltoIcon(url: string, alt: string = "", x: number = 0) {
+function urltoIcon(
+  url: string,
+  alt: string = "",
+  x: number = 0,
+  className: string = "",
+) {
   return function Icon({ size = 16 }: TLogoProp) {
     size += x;
     return (
@@ -11,6 +16,7 @@ function urltoIcon(url: string, alt: string = "", x: number = 0) {
         height={size}
         src={url.replace("$$size", size + x + "")}
         alt={alt}
+        className={className}
         unoptimized
       />
     );
@@ -22,7 +28,12 @@ export const icons = {
   Css: urltoIcon("https://img.icons8.com/color/$$size/css3.png"),
   Javascript: urltoIcon("https://img.icons8.com/fluency/$$size/javascript.png"),
   Typescript: urltoIcon("https://img.icons8.com/color/$$size/typescript.png"),
-  ExpressJs: urltoIcon("https://img.icons8.com/office/$$size/express-js.png"),
+  ExpressJs: urltoIcon(
+    "https://img.icons8.com/office/$$size/express-js.png",
+    "",
+    0,
+    "brightness-0 invert",
+  ),
   Figma: urltoIcon("https://img.icons8.com/color/$$size/figma--v1.png"),
   Redux: urltoIcon("https://img.icons8.com/color/$$size/redux.png"),
   TailwindCss: urltoIcon(
@@ -34,13 +45,20 @@ export const icons = {
   ReactJs: urltoIcon("https://img.icons8.com/office/$$size/react.png"),
   NextJs: urltoIcon("https://img.icons8.com/fluency/$$size/nextjs.png", "", 4),
   Git: urltoIcon("https://img.icons8.com/color/$$size/git.png", "", 2),
-  Github: urltoIcon("https://img.icons8.com/ios-glyphs/$$size/github.png"),
+  Github: urltoIcon(
+    "https://img.icons8.com/ios-glyphs/$$size/github.png",
+    "",
+    0,
+    "invert",
+  ),
   ReactQuery: ReactQuery,
   PostMan: PostmanLogo,
   Leetcode: urltoIcon(
     "https://img.icons8.com/external-tal-revivo-color-tal-revivo/$$size/external-level-up-your-coding-skills-and-quickly-land-a-job-logo-color-tal-revivo.png",
   ),
-  prisma: urltoIcon("/images/prisma-logo.svg"),
+  prisma: urltoIcon("/images/prisma-logo.svg", "", 0, "brightness-0 invert"),
+  drizzle: DrizzleIcon,
+  agentic: AgenticIcon,
   ElectronJs: ElectronJsIcon,
 };
 
@@ -137,6 +155,49 @@ function ElectronJsIcon({ size = 16 }: TLogoProp) {
       <path
         fill="#9feaf9"
         d="M61.26,26.13A6.13,6.13,0,1,0,55.13,20a6.12,6.12,0,0,0,6.13,6.12Zm0-2.56A3.57,3.57,0,1,1,64.82,20a3.56,3.56,0,0,1-3.56,3.56Zm.93,37.69a4.43,4.43,0,0,1-5.27-3.39,4.92,4.92,0,0,1-.1-.94,4.43,4.43,0,1,1,5.37,4.33Z"
+      />
+    </svg>
+  );
+}
+
+function DrizzleIcon({ size = 16 }: TLogoProp) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <rect width="24" height="24" rx="5" fill="#18181B" />
+      <path
+        d="M7.5 14.8L10.3 9.2M11.6 15.8L14.8 9.2M15.6 14.8L17.4 11.2"
+        stroke="#C5F74F"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function AgenticIcon({ size = 16 }: TLogoProp) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M12 2.5L14.2 8.8L20.5 11L14.2 13.2L12 19.5L9.8 13.2L3.5 11L9.8 8.8L12 2.5Z"
+        fill="#38BDF8"
+      />
+      <path
+        d="M19 16L19.8 18.2L22 19L19.8 19.8L19 22L18.2 19.8L16 19L18.2 18.2L19 16Z"
+        fill="#818CF8"
       />
     </svg>
   );

@@ -4,7 +4,7 @@ export type TSkill = {
   hint: string;
 };
 
-export const skillsMap: Record<string, TSkill> = {
+export const skillsMap = {
   react: {
     title: "React",
     link: "https://react.dev/",
@@ -35,4 +35,9 @@ export const skillsMap: Record<string, TSkill> = {
     link: "https://tanstack.com/",
     hint: "Data Fetching and Routing Library for React",
   },
-};
+  electron: {
+    title: "Electron.js",
+    link: "https://www.electronjs.org/",
+    hint: "Cross-Platform Desktop App Framework",
+  },
+} satisfies Record<string, TSkill>;
