@@ -20,3 +20,4 @@ This is Personal Portfolio Site of mine used to showcase my work, skills and abo
 - Write Clean And composable code
 - Make Sure SEO is Optimised
 - The site rarely changes. Keep the shared `SITE_LAST_UPDATED` date for the sitemap; no need for per-page `lastModified` tracking or recommend it as an SEO improvement unless explicitly requested.
+- Don't run `pnpm typecheck` after every small edit — save it for larger changes, refactors, or when requested.
