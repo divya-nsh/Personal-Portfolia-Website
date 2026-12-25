@@ -6,13 +6,18 @@ import {
   MapPin,
 } from "@phosphor-icons/react/dist/ssr";
 import { motion } from "motion/react";
+import Reveal, {
+  REVEAL_VIEWPORT,
+  REVEAL_Y,
+  revealTransition,
+} from "./Reveal";
 
 export default function ExperienceSection() {
   return (
     <section id="experience" className="w-full scroll-mt-20 px-6 py-14">
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="mb-12 flex flex-col items-center gap-3 text-center">
+        <Reveal className="mb-12 flex flex-col items-center gap-3 text-center">
           <span className="section-kicker">{"// Career"}</span>
           <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Work <span className="gradient-text">Experience</span>
@@ -20,7 +25,7 @@ export default function ExperienceSection() {
           <p className="max-w-xl text-base text-[var(--text-secondary)]">
             My professional journey building enterprise and full-stack software.
           </p>
-        </div>
+        </Reveal>
 
         {/* Experience Timeline */}
         <div className="relative grid gap-6 md:pl-10">
@@ -32,10 +37,10 @@ export default function ExperienceSection() {
 
           {experiences.map((experience, idx) => (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: REVEAL_Y }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.1 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={revealTransition(Math.min(idx * 0.08, 0.32))}
               key={idx}
               className="surface-card surface-card-interactive group relative p-6 sm:p-7"
             >

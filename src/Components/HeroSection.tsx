@@ -7,6 +7,12 @@ import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import cartoonAvatar from "@/assets/cartoon-avatar.jpg";
 import { motion, stagger, Variants } from "motion/react";
+import {
+  REVEAL_EASE,
+  REVEAL_VIEWPORT,
+  REVEAL_Y,
+  revealTransition,
+} from "./Reveal";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -19,11 +25,11 @@ const containerVariants: Variants = {
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: REVEAL_Y },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, ease: "easeOut" },
+    transition: revealTransition(),
   },
 };
 
@@ -46,7 +52,7 @@ export default function HeroSec() {
       variants={containerVariants}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true }}
+      viewport={REVEAL_VIEWPORT}
       className="mx-auto mt-6 flex max-w-6xl flex-col-reverse items-center justify-between gap-10 px-6 lg:mt-10 lg:flex-row lg:gap-12"
     >
       <div className="grid flex-1 gap-5">
@@ -167,8 +173,8 @@ function AnimtedHeroImage() {
     <motion.div
       initial={{ opacity: 0, scale: 0.85, rotate: -4, y: 12 }}
       whileInView={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
-      viewport={{ once: true }}
+      transition={{ duration: 0.7, ease: REVEAL_EASE }}
+      viewport={REVEAL_VIEWPORT}
       className="relative grid size-[270px] shrink-0 place-items-center md:size-[310px] lg:size-[330px]"
     >
       {/* For SEO PURPOSE */}

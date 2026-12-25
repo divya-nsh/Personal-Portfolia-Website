@@ -1,4 +1,5 @@
 import CopyEmailButton from "@/Components/CopyEmailButton";
+import Reveal from "@/Components/Reveal";
 import { CONTACT_EMAIL, RESUME_URL } from "@/constants";
 import { ArrowUpRight, FileText } from "@phosphor-icons/react/dist/ssr";
 
@@ -17,20 +18,25 @@ export default function LetsConnect() {
         aria-hidden="true"
         className="mx-auto mb-10 h-px w-full max-w-2xl bg-[var(--gradient-divider)]"
       />
-      <span className="section-kicker">{"// Let's Connect"}</span>
-      <h2
-        id="contact-cta-heading"
-        className="font-display mx-auto mt-4 max-w-2xl text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
-      >
-        Open to full-time roles &amp;{" "}
-        <span className="gradient-text">engineering collaborations.</span>
-      </h2>
-      <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
-        Looking for a full-stack engineer who ships reliable software from UI to
-        database? Reach out directly to discuss an opportunity or project.
-      </p>
+      <Reveal>
+        <span className="section-kicker">{"// Let's Connect"}</span>
+        <h2
+          id="contact-cta-heading"
+          className="font-display mx-auto mt-4 max-w-2xl text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+        >
+          Open to full-time roles &amp;{" "}
+          <span className="gradient-text">engineering collaborations.</span>
+        </h2>
+        <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
+          Looking for a full-stack engineer who ships reliable software from UI
+          to database? Reach out directly to discuss an opportunity or project.
+        </p>
+      </Reveal>
 
-      <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+      <Reveal
+        delay={0.12}
+        className="mt-7 flex flex-wrap items-center justify-center gap-3.5"
+      >
         <CopyEmailButton email={CONTACT_EMAIL} />
         <a
           href={RESUME_URL}
@@ -42,7 +48,7 @@ export default function LetsConnect() {
           View Resume
           <ArrowUpRight size={16} aria-hidden="true" />
         </a>
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -1,6 +1,11 @@
 "use client";
 import { skills } from "@/data/data";
 import { motion } from "motion/react";
+import Reveal, {
+  REVEAL_VIEWPORT,
+  REVEAL_Y,
+  revealTransition,
+} from "./Reveal";
 
 const categoryAccents = [
   "var(--accent-primary)",
@@ -13,13 +18,7 @@ export default function SkillsSec() {
   return (
     <section id="skills" className="w-full scroll-mt-20 px-6 py-14">
       <div className="mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.05 }}
-          viewport={{ once: true }}
-          className="mb-10 flex flex-col items-center gap-3 text-center"
-        >
+        <Reveal className="mb-10 flex flex-col items-center gap-3 text-center">
           <span className="section-kicker">{"// Tech Stack"}</span>
           <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Skills &amp; <span className="gradient-text">Expertise</span>
@@ -28,7 +27,7 @@ export default function SkillsSec() {
             A comprehensive overview of the languages, frameworks, and tools I
             use to ship full-stack software.
           </p>
-        </motion.div>
+        </Reveal>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {skills.map((categoryGroup, idx) => {
@@ -36,10 +35,10 @@ export default function SkillsSec() {
 
             return (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: REVEAL_Y }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: idx * 0.1 + 0.1 }}
+                viewport={REVEAL_VIEWPORT}
+                transition={revealTransition(Math.min(idx * 0.08, 0.32))}
                 key={categoryGroup.category}
                 className="surface-card surface-card-interactive flex flex-col p-6"
               >

@@ -1,3 +1,5 @@
+import Reveal from "./Reveal";
+
 const LIFECYCLE_STEPS = [
   "Think",
   "Design",
@@ -11,8 +13,11 @@ const LIFECYCLE_STEPS = [
 
 export default function LifecycleMarquee() {
   return (
-    <div aria-label="Development lifecycle" className="mx-auto max-w-6xl px-6">
-      <div className="relative overflow-hidden border-y border-[var(--border-subtle)] bg-white/[0.015] py-3.5 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
+    <Reveal className="mx-auto max-w-6xl px-6">
+      <div
+        aria-label="Development lifecycle"
+        className="relative overflow-hidden border-y border-[var(--border-subtle)] bg-white/[0.015] py-3.5 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]"
+      >
         <div className="animate-marquee-rtl flex w-max">
           {[0, 1].map((copyIdx) => (
             <div
@@ -38,6 +43,6 @@ export default function LifecycleMarquee() {
           ))}
         </div>
       </div>
-    </div>
+    </Reveal>
   );
 }

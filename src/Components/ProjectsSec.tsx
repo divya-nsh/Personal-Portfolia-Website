@@ -4,6 +4,11 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { TProject } from "@/types/types";
 import ProjectCard from "./ProjectCard";
+import Reveal, {
+  REVEAL_VIEWPORT,
+  REVEAL_Y,
+  revealTransition,
+} from "./Reveal";
 
 export default function ProjectsSec({ projects }: { projects: TProject[] }) {
   return (
@@ -12,7 +17,7 @@ export default function ProjectsSec({ projects }: { projects: TProject[] }) {
       aria-labelledby="projects-section-heading"
       className="mx-auto max-w-6xl scroll-mt-20 px-6 py-8"
     >
-      <div className="flex flex-col items-center gap-3 text-center">
+      <Reveal className="flex flex-col items-center gap-3 text-center">
         <span className="section-kicker">{"// Selected Work"}</span>
         <h2
           id="projects-section-heading"
@@ -24,7 +29,7 @@ export default function ProjectsSec({ projects }: { projects: TProject[] }) {
           A curated showcase of web apps, developer tools, and production
           systems I&apos;ve built.
         </p>
-      </div>
+      </Reveal>
 
       <ul
         aria-label="Project list"
@@ -32,10 +37,10 @@ export default function ProjectsSec({ projects }: { projects: TProject[] }) {
       >
         {projects.map((e, idx) => (
           <motion.li
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: REVEAL_Y }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.35) }}
+            viewport={REVEAL_VIEWPORT}
+            transition={revealTransition(Math.min(idx * 0.08, 0.32))}
             key={e.slug}
             className="list-none"
           >
@@ -58,12 +63,12 @@ export default function ProjectsSec({ projects }: { projects: TProject[] }) {
         ))}
       </ul>
 
-      <div className="mt-10 flex justify-center">
+      <Reveal delay={0.12} className="mt-10 flex justify-center">
         <Link href="/projects" className="btn-secondary">
           View All Projects
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
-      </div>
+      </Reveal>
     </section>
   );
 }
